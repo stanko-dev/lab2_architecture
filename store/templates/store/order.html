@@ -1,0 +1,52 @@
+{% extends "store/base.html" %}
+{% block title %}Order Bike{% endblock %}
+
+{% block content %}
+<section class="form-layout wide">
+  <div class="form-intro">
+    <p class="eyebrow">Custom bike setup</p>
+    <h1>Build a bike order</h1>
+    <p>
+      Select a regular or electric bike, choose the components, and save a
+      complete order with the final calculated price.
+    </p>
+  </div>
+
+  <form method="post" class="form-surface order-form" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      {% for field in form %}
+        <label class="field field-{{ field.name }}{% if field.name == 'battery_capacity' or field.name == 'motor_power' or field.name == 'range_km' %} electric-field{% endif %}">
+          <span>{{ field.label }}</span>
+          {{ field }}
+          {% for error in field.errors %}
+            <small class="field-error">{{ error }}</small>
+          {% endfor %}
+        </label>
+      {% endfor %}
+    </div>
+    <div class="form-actions">
+      <button class="button primary full-width" type="submit">Save order</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const bikeTypeSelect = document.getElementById("id_bike_type");
+  const electricFields = document.querySelectorAll(".electric-field");
+
+  function syncElectricFields() {
+    const electric = bikeTypeSelect && bikeTypeSelect.value === "electric";
+    electricFields.forEach((field) => {
+      field.classList.toggle("is-hidden", !electric);
+    });
+  }
+
+  if (bikeTypeSelect) {
+    bikeTypeSelect.addEventListener("change", syncElectricFields);
+    syncElectricFields();
+  }
+</script>
+{% endblock %}

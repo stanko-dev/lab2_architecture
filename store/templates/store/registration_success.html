@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% block title %}Registration Sent{% endblock %}
+
+{% block content %}
+<section class="narrow-panel">
+  <p class="eyebrow">Registration saved</p>
+  <h1>Confirm the account</h1>
+  <p>
+    Your account was created. A confirmation message has been sent{% if email %} to
+    <strong>{{ email }}</strong>{% endif %}.
+  </p>
+  <p>Open the confirmation link to activate your account and continue ordering.</p>
+  <a class="button secondary" href="{% url 'login' %}">Go to login</a>
+</section>
+{% endblock %}

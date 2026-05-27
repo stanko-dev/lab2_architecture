@@ -1,0 +1,53 @@
+{% extends "store/base.html" %}
+{% block title %}Bike Shop{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">City rides, trail days, daily commutes</p>
+    <h1>Bike Shop</h1>
+    <p class="lead">
+      Choose a reliable regular bike or configure an electric bike for longer
+      routes. Pick the frame, wheels, brakes, color, and the details that match
+      the way you ride.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="{% url 'order' %}">Build your bike</a>
+      <a class="button secondary" href="{% url 'register' %}">Register</a>
+    </div>
+  </div>
+  <div class="hero-panel" aria-label="Bike shop benefits">
+    <div>
+      <span class="metric">Regular bikes</span>
+      <p>Light, simple, and ready for everyday rides or weekend routes.</p>
+    </div>
+    <div>
+      <span class="metric">Electric bikes</span>
+      <p>Extra power for hills, commuting, and longer trips across the city.</p>
+    </div>
+    <div>
+      <span class="metric">Fast order</span>
+      <p>Configure your ride and get a clear order summary right away.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid" aria-label="Bike shop services">
+  <article>
+    <h2>Regular bike</h2>
+    <p>A practical choice for riders who want a durable, low-maintenance bicycle.</p>
+  </article>
+  <article>
+    <h2>Electric bike</h2>
+    <p>Choose battery capacity, motor power, and range for assisted riding.</p>
+  </article>
+  <article>
+    <h2>Custom configuration</h2>
+    <p>Match the frame, wheels, brakes, and color to your route and style.</p>
+  </article>
+  <article>
+    <h2>Fast order confirmation</h2>
+    <p>Review the final configuration and price before saving the order.</p>
+  </article>
+</section>
+{% endblock %}

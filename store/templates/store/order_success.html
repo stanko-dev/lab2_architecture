@@ -1,0 +1,22 @@
+{% extends "store/base.html" %}
+{% block title %}Order Saved{% endblock %}
+
+{% block content %}
+<section class="narrow-panel">
+  <p class="eyebrow">Order saved</p>
+  <h1>{{ order.get_bike_type_display }} #{{ order.id }}</h1>
+  <dl class="summary-list">
+    <div><dt>Frame</dt><dd>{{ order.frame_size }}</dd></div>
+    <div><dt>Color</dt><dd>{{ order.color }}</dd></div>
+    <div><dt>Brakes</dt><dd>{{ order.get_brake_type_display }}</dd></div>
+    <div><dt>Wheels</dt><dd>{{ order.wheel_size }} inch</dd></div>
+    {% if order.bike_type == "electric" %}
+      <div><dt>Battery</dt><dd>{{ order.battery_capacity }}</dd></div>
+      <div><dt>Motor</dt><dd>{{ order.motor_power }}</dd></div>
+      <div><dt>Range</dt><dd>{{ order.range_km }} km</dd></div>
+    {% endif %}
+    <div><dt>Final price</dt><dd>{{ order.final_price }} UAH</dd></div>
+  </dl>
+  <a class="button secondary" href="{% url 'orders_list' %}">View saved orders</a>
+</section>
+{% endblock %}

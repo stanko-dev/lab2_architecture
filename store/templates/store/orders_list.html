@@ -1,0 +1,58 @@
+{% extends "store/base.html" %}
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<section class="table-header">
+  <div>
+    <p class="eyebrow">Order history</p>
+    <h1>My Orders</h1>
+  </div>
+  <a class="button primary" href="{% url 'order' %}">New order</a>
+</section>
+
+<section class="table-wrap">
+  {% if orders %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Client</th>
+          <th>Wheel</th>
+          <th>Electric details</th>
+          <th>Price</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.get_bike_type_display }}</td>
+            <td>
+              {{ order.user.username }}
+              <span>{{ order.customer_email }}</span>
+            </td>
+            <td>{{ order.wheel_size }} inch</td>
+            <td>
+              {% if order.bike_type == "electric" %}
+                {{ order.battery_capacity }}, {{ order.motor_power }}, {{ order.range_km }} km
+              {% else %}
+                Not used
+              {% endif %}
+            </td>
+            <td>{{ order.final_price }} UAH</td>
+            <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state">
+      <h2>You have no bike orders yet.</h2>
+      <p>Build a regular bike or configure an electric bike to see it here.</p>
+      <a class="button primary" href="{% url 'order' %}">Build your first bike</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
